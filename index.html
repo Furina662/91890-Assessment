@@ -1,15 +1,56 @@
 <!DOCTYPE html>
-    <html>
-        <head>
-            <title>UE Rank Score Calculator Website</title>
-            <meta charset="utf-8" />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <meta name="author" content="Yunda He 24640 Mount Roskill Grammar School" />
-            <link rel="icon" href="pictures/MRGS-favicon-150x150.png" type="image/x-icon"/>
-            <link rel="stylesheet" href="css/index.css" type="text/css"/>
-        </head>
+<html lang="en">
+    <head>
+        <title>UE Rank Score Calculator Website</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Yunda He 24640 Mount Roskill Grammar School" />
+        <link rel="icon" href="pictures/MRGS-favicon-150x150.png" type="image/x-icon"/>
+        <link rel="stylesheet" href="css/index.css" type="text/css"/>
+    </head>
+    <body>
+        <div class="header">
+            <h1>UE Rank Score Calculator</h1>
+        </div>
+        <main class="main-container">
+            <!-- course select area -->
+            <section class="subject-select" id="subject-select">
+                <div class="subject-title">Please select your subject below</div>
+                <!-- course list by js -->
+                <div class="subject-grid" id="subject-grid"></div>
+            </section>
 
-        <body>
-            <h1>UE Rank Score Calculator Website</h1>
-        </body>
-    </html>
+            <!-- grade input area -->
+            <section class="grade-input" id="grade-input">
+                <div class="grade-input-title">
+                    <p>Select your grades for the standards</p>
+                    <span id="selected-subject"></span>
+                </div>
+                <table class="standards-table" id="standards-table">
+                    <thead>
+                        <tr>
+                            <th>Assessment Standard</th>
+                            <th>Credits</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-grade-rows"></tbody>
+                </table>
+                <div class="buttons">
+                    <button class="btn-change-subject" id="btn-change-subject">Change Other Subject</button>
+                    <button class="btn-save-subject" id="btn-save-subject">Save Subject</button>
+                </div>
+            </section>
+            <!-- saved subject -->
+            <section class="saved-subjects" id="saved-subjects">
+                <div class="saved-subjects-title">Saved Subjects</div>
+                <div class="saved-subjects-status" id="saved-subjects-status">Saved 0 subjects.</div>
+                <div class="saved-subjects-list" id="saved-subjects-list">No subjects saved yet.</div>
+                <button class="btn-calculate" id="btn-calculate">Calculate Rank Score</button>
+            </section>
+        </main>
+        <script src="js/index.js"></script>
+    </body>
+</html>

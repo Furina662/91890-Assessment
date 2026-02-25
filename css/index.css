@@ -1,10 +1,232 @@
-body{
-    background-color: #cac2c2;
+body {
+    background-color: #f4f6f9;
     font-family: Arial, sans-serif;
     margin: 0;
-    padding: 20px;
+    padding: 0;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-height: 100vh;
+    color: #222;
+}
+
+.header {
+    width: 100%;
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 28px 20px 20px;
+}
+
+.header h1 {
+    margin: 0 0 6px;
+    font-size: 35px;
+    letter-spacing: 1px;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1100px;
+    padding: 28px 20px;
+    flex: 1;
+}
+
+.subject-select,
+.grade-input,
+.result,
+.saved-subjects {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.subject-title,
+.grade-input-title,
+.result-title,
+.saved-subjects-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #003366;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #e0e8f0;
+    padding-bottom: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.card-subject {
+    background-color: #eef3f9;
+    border: 2px solid #c5d5e8;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    color: #003366;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.5s;
+}
+
+.card-subject:hover {
+    background-color: #003366;
+    border-color: #003366;
+    color: white;
+    transform: translateY(-5px);
+}
+
+.standards-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.standards-table th {
+    background-color: #003366;
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.standards-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #dde5ef;
+    vertical-align: middle;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.badge-internal {
+    background-color: #dff0d8;
+    color: #2a6d2a;
+    border: 1px solid #b2d9a8;
+}
+
+.badge-external {
+    background-color: #d9edf7;
+    color: #1a5a8a;
+    border: 1px solid #a8cde8;
+}
+
+/* grade drop down */
+.select-grade {
+    padding: 5px 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 18px;
+    background-color: white;
+    cursor: pointer;
+    width: 100%;
+    min-width: 160px;
+}
+
+.select-grade:focus {
+    outline: 2px solid #003366;
+    border-color: #003366;
+}
+
+/* grade color in saved subjects */
+.cell-grade.grade-E { color: #1a7a1a; font-weight: bold; }
+.cell-grade.grade-M { color: #1a7a1a; font-weight: bold; }
+.cell-grade.grade-A { color: #1a7a1a; font-weight: bold; }
+.cell-grade.grade-N { color: #8a1a1a; font-weight: bold; }
+
+/* buttons */
+.buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.btn-calculate,
+.btn-change-subject,
+.btn-save-subject{
+    padding: 10px 18px;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.btn-calculate {
+    background-color: #003366;
+    color: white;
+}
+
+.btn-change-subject,
+.btn-save-subject{
+    background-color: white;
+    color: #003366;
+    border-color: #003366;
+}
+
+.btn-change-subject:hover,
+.btn-save-subject:hover{
+    background-color: #9fb7d4;
+}
+
+.saved-subjects-status {
+    font-size: 16px;
+    color: #003366;
+    margin-bottom: 12px;
+}
+
+.saved-subjects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: #666;
+}
+
+.saved-subject-card {
+    border: 1px solid #c5d5e8;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.saved-subject-name {
+    background-color: #003366;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 8px 14px;
+}
+
+.saved-standards-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.saved-standards-table th {
+    background-color: #eef3f9;
+    color: #003366;
+    padding: 6px 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.saved-standards-table td {
+    padding: 6px 12px;
+    border-top: 1px solid #dde5ef;
 }
