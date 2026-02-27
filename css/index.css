@@ -33,7 +33,7 @@ body {
 
 .subject-select,
 .grade-input,
-.result,
+.result-page,
 .saved-subjects {
     background: white;
     border-radius: 8px;
@@ -143,12 +143,6 @@ body {
     border-color: #003366;
 }
 
-/* grade color in saved subjects */
-.cell-grade.grade-E { color: #1a7a1a; font-weight: bold; }
-.cell-grade.grade-M { color: #1a7a1a; font-weight: bold; }
-.cell-grade.grade-A { color: #1a7a1a; font-weight: bold; }
-.cell-grade.grade-N { color: #8a1a1a; font-weight: bold; }
-
 /* buttons */
 .buttons {
     display: flex;
@@ -159,7 +153,8 @@ body {
 
 .btn-calculate,
 .btn-change-subject,
-.btn-save-subject{
+.btn-save-subject,
+.btn-back{
     padding: 10px 18px;
     border-radius: 5px;
     font-size: 18px;
@@ -174,14 +169,16 @@ body {
 }
 
 .btn-change-subject,
-.btn-save-subject{
+.btn-save-subject,
+.btn-back{
     background-color: white;
     color: #003366;
     border-color: #003366;
 }
 
 .btn-change-subject:hover,
-.btn-save-subject:hover{
+.btn-save-subject:hover,
+.btn-back:hover{
     background-color: #9fb7d4;
 }
 
@@ -229,4 +226,65 @@ body {
 .saved-standards-table td {
     padding: 6px 12px;
     border-top: 1px solid #dde5ef;
+}
+
+/* result page */
+.result-list {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.result-card {
+    border: 1px solid #dde5ef;
+    border-radius: 4px;
+}
+
+.result-subject-name {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-bottom: 1px solid #dde5ef;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.result-table th {
+    background-color: #f6f8fb;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.result-table td {
+    padding: 8px 12px;
+    border-top: 1px solid #dde5ef;
+}
+
+.result-table tfoot td {
+    font-weight: bold;
+}
+
+.result-total-row {
+    margin-bottom: 12px;
+}
+
+.result-total {
+    border: 2px solid #003366;
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-weight: bold;
+}
+
+.result-total-label {
+    font-size: 14px;
+}
+
+.result-total-score {
+    color: red;
+    font-size: 32px;
+    line-height: 1.2;
 }
