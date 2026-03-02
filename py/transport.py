@@ -1,9 +1,24 @@
 #import libraries
 import json
+from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 from calculate import calculate_result
 
 class UeRankTransportHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        project_root = Path(__file__).resolve().parent.parent
+        super().__init__(*args, directory=str(project_root), **kwargs)
+
+    def end_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        super().end_headers()
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.end_headers()
+
     #reponse to POST request
     def _send_json(self, status, data):
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
