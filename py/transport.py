@@ -1,13 +1,14 @@
-#import libraries
+# import libraries
 import json
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, HTTPServer
-from calculate import calculate_result
+from calculate import calculate_results_for_all_subjects
+from stats import build_project_statistics, build_batch_chart_statistics
 
 class UeRankTransportHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
-        project_root = Path(__file__).resolve().parent.parent
-        super().__init__(*args, directory=str(project_root), **kwargs)
+        self.project_root = Path(__file__).resolve().parent.parent
+        super().__init__(*args, directory=str(self.project_root), **kwargs)
 
     def end_headers(self):
         self.send_header("Access-Control-Allow-Origin", "*")
@@ -19,7 +20,16 @@ class UeRankTransportHandler(SimpleHTTPRequestHandler):
         self.send_response(204)
         self.end_headers()
 
-    #reponse to POST request
+    def do_GET(self):
+        if self.path == "/statistics":
+            try:
+                return self._send_json(200, build_project_statistics(self.project_root))
+            except Exception as request_error:
+                return self._send_json(400, {"error": str(request_error)})
+
+        return super().do_GET()
+
+    # send JSON response
     def _send_json(self, status, data):
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
@@ -28,28 +38,25 @@ class UeRankTransportHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    #post request
+    # handle POST requests
     def do_POST(self):
         try:
             content_length = int(self.headers.get("Content-Length", "0"))
             body_bytes = self.rfile.read(content_length)
             json_data = json.loads(body_bytes.decode("utf-8"))
-            selected_subject_name = json_data.get("subjectName", "")
-            selected_subject_grade_data = json_data.get("gradeData", [])
-            
-            #get result from calculate.py
-            rank_result = calculate_result(
-                selected_subject_name,
-                selected_subject_grade_data,
-            )
-            #return success response
-            return self._send_json(200, rank_result)
-        
-        #return error response if any error occurs
+
+            if self.path != "/calculate-batch":
+                return self._send_json(404, {"error": "Not Found"})
+
+            subjects = json_data.get("subjects", [])
+            batch_result = calculate_results_for_all_subjects(subjects)
+            batch_result = build_batch_chart_statistics(batch_result)
+            return self._send_json(200, batch_result)
+
         except Exception as request_error:
             return self._send_json(400, {"error": str(request_error)})
 
-#run local server to support calculate request
+# run local server
 def main():
     local_server_port = 9191
     try:

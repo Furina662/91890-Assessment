@@ -105,6 +105,10 @@ body {
     vertical-align: middle;
 }
 
+.cell-grade {
+    text-align: center;
+}
+
 .badge {
     display: inline-block;
     padding: 3px 9px;
@@ -124,6 +128,30 @@ body {
     background-color: #d9edf7;
     color: #1a5a8a;
     border: 1px solid #a8cde8;
+}
+
+.result-table .badge {
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: bold;
+}
+
+.result-table .badge-excellence {
+    color: #c59d00;
+}
+
+.result-table .badge-merit {
+    color: #38bdf8;
+}
+
+.result-table .badge-achieved {
+    color: #16a34a;
+}
+
+.result-table .badge-na {
+    color: #dc2626;
 }
 
 /* grade drop down */
@@ -247,6 +275,14 @@ body {
     border-bottom: 1px solid #dde5ef;
 }
 
+.result-card-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 12px;
+    align-items: start;
+    padding: 10px 12px 12px;
+}
+
 .result-table {
     width: 100%;
     border-collapse: collapse;
@@ -264,12 +300,156 @@ body {
     border-top: 1px solid #dde5ef;
 }
 
-.result-table tfoot td {
+.subject-analysis {
+    border: 1px solid #dde5ef;
+    border-radius: 4px;
+    padding: 10px;
+}
+
+.subject-analysis-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.subject-pie-chart {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 1px solid #dde5ef;
+}
+
+@property --sweep-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.chart-animate {
+    --sweep-angle: 0deg;
+    -webkit-mask: conic-gradient(#000 0deg var(--sweep-angle), transparent var(--sweep-angle) 360deg);
+    mask: conic-gradient(#000 0deg var(--sweep-angle), transparent var(--sweep-angle) 360deg);
+    animation: chartFanOpen 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: mask, -webkit-mask;
+}
+
+@keyframes chartFanOpen {
+    0% {
+        --sweep-angle: 0deg;
+    }
+    100% {
+        --sweep-angle: 360deg;
+    }
+}
+
+.subject-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.subject-legend-item {
+    display: grid;
+    grid-template-columns: 12px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+}
+
+.subject-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.subject-legend-label {
+    color: #003366;
+}
+
+.subject-legend-value {
     font-weight: bold;
 }
 
 .result-total-row {
     margin-bottom: 12px;
+}
+
+.statistics {
+    border: 1px solid #dde5ef;
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.statistics-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #003366;
+    margin-bottom: 8px;
+}
+
+.statistics-bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.statistics-bar-item {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 2fr 52px;
+    gap: 10px;
+    align-items: center;
+}
+
+.statistics-bar-label {
+    color: #003366;
+    font-size: 13px;
+}
+
+.statistics-bar-track {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background-color: #e5e7eb;
+    overflow: hidden;
+}
+
+.statistics-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    animation: barGrow 0.7s ease-out;
+}
+
+.statistics-bar-value {
+    text-align: right;
+    font-weight: bold;
+    color: #334155;
+    font-size: 13px;
+}
+
+@keyframes barGrow {
+    from {
+        width: 0;
+    }
+}
+
+.statistics-note {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #003366;
+}
+
+.na-text {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.lowest-subject {
+    color: #dc2626;
+    font-weight: bold;
 }
 
 .result-total {
